@@ -1,0 +1,3 @@
+# BiliMusic Wiki
+
+Initializing...
