@@ -8,7 +8,7 @@
 
 **BiliMusic** 是一款基于 Bilibili 的跨平台音乐播放器，把 B 站庞大、松散、形态各异的音乐内容，整理成真正适合聆听的桌面级音乐体验。界面质感靠近 Apple Music：安静、透亮、柔和，交互上保留桌面软件应有的效率。
 
-- 当前版本：**v1.4.9**
+- 当前版本：**v1.4.13**
 - 主仓库：[SaiErOscar/BiliMusic](https://github.com/SaiErOscar/BiliMusic)
 - 支持平台：Windows / macOS / Linux / HarmonyOS PC / Android
 
@@ -31,7 +31,7 @@
 
 **BiliMusic** is a cross-platform music player built on top of Bilibili. It organizes Bilibili's huge, scattered and inconsistently titled music catalog into a listening experience that actually feels like a music app — quiet, translucent and soft in look, efficient in interaction.
 
-- Current version: **v1.4.9**
+- Current version: **v1.4.13**
 - Main repository: [SaiErOscar/BiliMusic](https://github.com/SaiErOscar/BiliMusic)
 - Platforms: Windows / macOS / Linux / HarmonyOS PC / Android
 
