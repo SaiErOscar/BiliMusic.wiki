@@ -40,6 +40,7 @@ Full history: [docs/CHANGELOG.md](https://github.com/SaiErOscar/BiliMusic/blob/m
 
 | Version | Date | Theme |
 | --- | --- | --- |
+| v1.4.14 | 2026-11-07 | AI across the app (ten preview rounds, pre1~pre10): OTA version reporting and release notes, recommendation feedback loop, player-page AI insight and title cleanup, conversational assistant, out-of-library recommendations (model supplies keywords, search filters), AI translation rework, voice assistant covering 56 actions and 33 settings; closes with settings two-column balance, WorkBuddy credentials in backups, and the flickering unconfigured hint |
 | v1.4.13 | 2026-10-31 | WorkBuddy integration and AI settings panel rebuild; native confirm dialog (dialog.showMessageBox replacing window.confirm) and system media controls (eight action handlers, HardwareMediaKeyHandling vs Windows SMTC conflict resolved) |
 | v1.4.12 | 2026-10-25 | AI listening profile (playback telemetry, local aggregation, summary-only prompts) and recommendation groundwork |
 | v1.4.11 | 2026-10-24 | Root fix for MV export cover framing (portrait covers overflowing the 1:1 slot) |
@@ -54,6 +55,43 @@ Full history: [docs/CHANGELOG.md](https://github.com/SaiErOscar/BiliMusic/blob/m
 | v1.3.9 | 2026-09-12 | Global color picker; nine rounds of appearance-panel fixes |
 | v1.3.8 | 2026-09-08 | Font options (three-panel split) |
 | v1.3.1 | — | Desktop lyric visibility state-machine rewrite |
+
+## v1.4.14 Release Notes (2026-11-07)
+
+**Theme**: Turning AI from scattered features into a capability layer that runs through the whole app. Promoted after ten preview rounds (pre1~pre10).
+
+### Main line: three AI directions plus the voice assistant
+
+| Preview | Delivery |
+| --- | --- |
+| pre3 | Recommendation feedback loop: explicit like / dislike, disliked tracks removed from the candidate pool |
+| pre4 | Player-page AI insight and track title cleanup (off / rule / ai) |
+| pre5 | Conversational music assistant: six intents, never throws |
+| pre9 | Voice assistant covering all 56 actions and 33 settings, with multi-step sessions |
+
+### A design that was disproved (pre6 to pre7)
+
+pre6 had the model emit "title + BV id" directly, with the app verifying existence and the model judging whether titles matched. **It failed**: BV ids are internal Bilibili identifiers with no reliable source for a model, so every model could only invent them. Verification caught non-existent ids but not "exists yet entirely unrelated" ones, and most candidates died at the existence step.
+
+pre7 changed the flow: the model only produces search keywords, the app runs the Bilibili search, then the model judges which results are on topic. The model never touches an id, so hallucination disappears at the source, and the cost drops.
+
+### Release mechanics (pre1 / pre2)
+
+- **Version display and update checking share one source**: OTA replaces only the renderer, never the shell, so the shell version stays pinned to whatever package was installed. The app now reports the effective renderer version.
+- **Hand-written release notes**: `release-notes/<version>.md` is the single source; if it is missing the CI fails rather than publishing an empty release.
+- **Previews pin their own tag**: GitHub `releases/latest` points only at non-prerelease releases, so a preview pulling its manifest from latest would forever receive the previous stable one.
+
+### Closing three items (pre10)
+
+- **Settings two-column balance**: measured on a real window, the left column was 1855px and the right 1597px, a 13.9% gap. Moving "Playlist transfer" to the right column brought it to 0.8%. The check itself was also replaced: static estimation reported 5.97% and stayed green while the real gap was 13.9%, so the test now uses heights measured in Electron.
+- **WorkBuddy credentials in backups**: exports carried only `aiConfig`, while the access token lives in `userData/workbuddy.json` encrypted by safeStorage, so a new machine ended up with a 401.
+- **Unconfigured hint no longer flickers**: the panel flashed one message before settings loaded and swapped to another afterwards; they are now merged into one and rendered only once settings arrive.
+
+### Verification
+
+vitest **983 tests green**, tsc 0 errors, eslint 0 errors. Column heights were re-measured in Electron, not estimated.
+
+---
 
 ## v1.4.13 Release Notes (2026-10-31)
 
