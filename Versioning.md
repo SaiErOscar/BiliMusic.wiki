@@ -40,6 +40,7 @@ Full history: [docs/CHANGELOG.md](https://github.com/SaiErOscar/BiliMusic/blob/m
 
 | Version | Date | Theme |
 | --- | --- | --- |
+| v1.4.15 | 2026-11-11 | Listening experience and local library (seven preview rounds, pre1~pre7): ten-band equalizer, crossfade between tracks, M3U import/export, shareable QR codes, local music scanning with playback (hand-written ID3/FLAC/MP4 tag parsing, lm:// protocol for file streaming); closes with main-process type checking (47 existing errors cleared) wired into CI |
 | v1.4.14 | 2026-11-07 | AI across the app (ten preview rounds, pre1~pre10): OTA version reporting and release notes, recommendation feedback loop, player-page AI insight and title cleanup, conversational assistant, out-of-library recommendations (model supplies keywords, search filters), AI translation rework, voice assistant covering 56 actions and 33 settings; closes with settings two-column balance, WorkBuddy credentials in backups, and the flickering unconfigured hint |
 | v1.4.13 | 2026-10-31 | WorkBuddy integration and AI settings panel rebuild; native confirm dialog (dialog.showMessageBox replacing window.confirm) and system media controls (eight action handlers, HardwareMediaKeyHandling vs Windows SMTC conflict resolved) |
 | v1.4.12 | 2026-10-25 | AI listening profile (playback telemetry, local aggregation, summary-only prompts) and recommendation groundwork |
